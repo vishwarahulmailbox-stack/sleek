@@ -47,6 +47,90 @@ const CONTACT = {
     revealTargets.forEach((el) => io.observe(el));
   }
 
+  // ===== Live demos =====
+  const STEP_MS = 3600;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const demos = Array.from(document.querySelectorAll(".demo"));
+  const tabs = Array.from(document.querySelectorAll(".demo-tab"));
+  let current = null;
+  let inView = false;
+
+  function makeDemo(el) {
+    const frames = Array.from(el.querySelectorAll(".frame"));
+    const steps = Array.from(el.querySelectorAll(".demo__steps li"));
+    const play = el.querySelector(".demo__play");
+    const state = { i: 0, timer: null, paused: reduceMotion };
+    el.style.setProperty("--step-ms", STEP_MS + "ms");
+
+    function show(i) {
+      state.i = (i + frames.length) % frames.length;
+      frames.forEach((f, n) => f.classList.toggle("is-on", n === state.i));
+      steps.forEach((s, n) => s.classList.toggle("is-on", n === state.i));
+    }
+    function schedule() {
+      clearTimeout(state.timer);
+      if (state.paused || !inView || current !== api) return;
+      state.timer = setTimeout(() => { show(state.i + 1); schedule(); }, STEP_MS);
+    }
+    function setPaused(p) {
+      state.paused = p;
+      el.classList.toggle("is-paused", p);
+      play.setAttribute("aria-label", p ? "Play demo" : "Pause demo");
+      schedule();
+    }
+    steps.forEach((s, n) => s.querySelector("button").addEventListener("click", () => { show(n); schedule(); }));
+    play.addEventListener("click", () => setPaused(!state.paused));
+
+    const api = {
+      start() { show(0); el.classList.toggle("is-paused", state.paused); schedule(); },
+      stop() { clearTimeout(state.timer); },
+      schedule
+    };
+    if (reduceMotion) setPaused(true);
+    return api;
+  }
+
+  if (demos.length) {
+    const apis = demos.map(makeDemo);
+
+    function activate(idx, focus) {
+      tabs.forEach((t, n) => {
+        const on = n === idx;
+        t.classList.toggle("is-active", on);
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        demos[n].hidden = !on;
+        demos[n].classList.toggle("is-active", on);
+      });
+      if (current) current.stop();
+      current = apis[idx];
+      current.start();
+      if (focus) tabs[idx].focus();
+    }
+
+    tabs.forEach((t, n) => {
+      t.addEventListener("click", () => activate(n));
+      t.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const next = (n + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+          activate(next, true);
+        }
+      });
+    });
+
+    // Only auto-play while the demos are on screen
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        inView = entries[0].isIntersecting;
+        if (current) inView ? current.schedule() : current.stop();
+      }, { threshold: 0.25 }).observe(document.getElementById("demos"));
+    } else {
+      inView = true;
+    }
+    activate(0);
+  }
+
   // Contact channels
   const icons = {
     whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',

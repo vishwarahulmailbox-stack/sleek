@@ -25,6 +25,7 @@
       </a>
       <nav class="nav__links" id="nav-links" aria-label="Main">
         <a href="#build">What we build</a>
+        <a href="#demos">Demos</a>
         <a href="#work">Work</a>
         <a href="#process">Process</a>
         <a href="#faq">FAQ</a>
@@ -50,7 +51,7 @@
           <p class="lead lead--hi">Excel, diary aur WhatsApp ka jugaad band. System se business chalao.</p>
           <div class="hero__cta">
             <a href="#contact" class="btn">Book a free demo</a>
-            <a href="#work" class="btn btn--ghost">See what we've built</a>
+            <a href="#demos" class="btn btn--ghost">Watch a live demo</a>
           </div>
           <ul class="hero__proof" aria-label="Highlights">
             <li><strong>7+</strong> apps built</li>
@@ -167,6 +168,275 @@
             <p>Scan bills and invoices, read photos, draft follow-ups. Practical AI, inside your own app.</p>
             <ul><li>Invoice &amp; bill scanning</li><li>Photo recognition</li><li>Smart summaries</li></ul>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE DEMOS -->
+    <section class="demos" id="demos">
+      <div class="wrap">
+        <p class="eyebrow eyebrow--dark">See it in action</p>
+        <h2 class="section-title">Don't imagine it. Watch it work.</h2>
+        <p class="section-sub">Short, live demos of the apps we've built. Sample data only, no real customers.</p>
+
+        <div class="demo-tabs" role="tablist" aria-label="Product demos">
+          <button class="demo-tab is-active" role="tab" id="tab-dash" aria-selected="true" aria-controls="demo-dash">Business dashboard</button>
+          <button class="demo-tab" role="tab" id="tab-exp" aria-selected="false" aria-controls="demo-exp" tabindex="-1">SMS expense tracker</button>
+          <button class="demo-tab" role="tab" id="tab-proj" aria-selected="false" aria-controls="demo-proj" tabindex="-1">Project payments</button>
+          <button class="demo-tab" role="tab" id="tab-ai" aria-selected="false" aria-controls="demo-ai" tabindex="-1">AI photo scan</button>
+        </div>
+
+        <!-- ============ DEMO 1: DASHBOARD ============ -->
+        <div class="demo is-active" id="demo-dash" role="tabpanel" aria-labelledby="tab-dash">
+          <div class="demo__side">
+            <ol class="demo__steps">
+              <li class="is-on"><button type="button"><b>Morning check</b><span>Sales, dues and staff on one screen before you reach the office.</span></button></li>
+              <li><button type="button"><b>Who owes what</b><span>Every pending payment, sorted by how overdue it is.</span></button></li>
+              <li><button type="button"><b>One-tap reminder</b><span>Send a polite WhatsApp reminder without opening your phone.</span></button></li>
+              <li><button type="button"><b>Month-end in seconds</b><span>Sales vs target and an Excel export, ready for your CA.</span></button></li>
+            </ol>
+            <div class="demo__foot">
+              <button type="button" class="demo__play" aria-label="Pause demo"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg></button>
+              <p class="demo__fit"><b>Fits:</b> traders, distributors, showrooms, service firms</p>
+            </div>
+          </div>
+
+          <div class="demo__stage" aria-hidden="true">
+            <div class="browser">
+              <div class="browser__bar"><span class="dash__dots"><i></i><i></i><i></i></span><span class="browser__url">app.yourbusiness.in</span></div>
+              <div class="browser__body">
+                <aside class="app-nav"><span class="app-nav__logo">S</span><i class="on"></i><i></i><i></i><i></i></aside>
+                <div class="frames">
+                  <!-- f1 -->
+                  <div class="frame is-on">
+                    <p class="app-h">Good morning, Rakesh <small>Tue, 15 Dec</small></p>
+                    <div class="mini-kpis">
+                      <div class="mk a1"><span>Today's sales</span><b>₹1,84,200</b><em class="pos">▲ 12%</em></div>
+                      <div class="mk a2"><span>Payments due</span><b>₹6,40,000</b><em>7 clients</em></div>
+                      <div class="mk a3"><span>Orders to dispatch</span><b>23</b><em>5 urgent</em></div>
+                    </div>
+                    <div class="mini-chart a4"><span style="--h:40%"></span><span style="--h:55%"></span><span style="--h:48%"></span><span style="--h:62%"></span><span style="--h:58%"></span><span style="--h:74%"></span><span class="hl" style="--h:86%"></span></div>
+                  </div>
+                  <!-- f2 -->
+                  <div class="frame">
+                    <p class="app-h">Payments due <small>sorted by overdue</small></p>
+                    <ul class="rows">
+                      <li class="a1"><b>Mehta Traders</b><span>₹1,20,000</span><em class="bad">32 days</em></li>
+                      <li class="a2 sel"><b>Patel Hardware</b><span>₹86,500</span><em class="bad">21 days</em></li>
+                      <li class="a3"><b>Shree Textiles</b><span>₹2,10,000</span><em class="warn">9 days</em></li>
+                      <li class="a4"><b>Joshi &amp; Co.</b><span>₹45,000</span><em class="warn">4 days</em></li>
+                    </ul>
+                  </div>
+                  <!-- f3 -->
+                  <div class="frame">
+                    <p class="app-h">Patel Hardware <small>₹86,500 · 21 days overdue</small></p>
+                    <div class="wa a1">
+                      <p class="wa__msg">Namaste Patel ji, a gentle reminder that invoice #1042 of ₹86,500 is pending. UPI link: pay.link/1042 🙏</p>
+                    </div>
+                    <span class="btn-fake a2">Send on WhatsApp</span>
+                    <p class="toast a3">✓ Reminder sent · follow-up set for Friday</p>
+                  </div>
+                  <!-- f4 -->
+                  <div class="frame">
+                    <p class="app-h">November report <small>sales vs target</small></p>
+                    <div class="target a1"><span>Target ₹48 L</span><div class="meter meter--lg"><i class="fill-anim" style="--w:92%"></i></div><b>₹44.2 L · 92%</b></div>
+                    <div class="split a2">
+                      <div><span>Top client</span><b>Shree Textiles</b></div>
+                      <div><span>Collected</span><b>₹39.8 L</b></div>
+                      <div><span>Expenses</span><b>₹6.1 L</b></div>
+                    </div>
+                    <span class="btn-fake btn-fake--ghost a3">Export to Excel</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ DEMO 2: EXPENSE ============ -->
+        <div class="demo" id="demo-exp" role="tabpanel" aria-labelledby="tab-exp" hidden>
+          <div class="demo__side">
+            <ol class="demo__steps">
+              <li class="is-on"><button type="button"><b>Bank SMS arrives</b><span>You pay a vendor. Your bank sends the usual SMS.</span></button></li>
+              <li><button type="button"><b>Entry made for you</b><span>Amount, vendor and category filled in automatically. Zero typing.</span></button></li>
+              <li><button type="button"><b>Where money went</b><span>Category-wise spend for the month, always up to date.</span></button></li>
+              <li><button type="button"><b>Alerts before trouble</b><span>Budget warnings and bill reminders, then pay via any UPI app.</span></button></li>
+            </ol>
+            <div class="demo__foot">
+              <button type="button" class="demo__play" aria-label="Pause demo"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg></button>
+              <p class="demo__fit"><b>Fits:</b> petty cash, staff expenses, office running costs</p>
+            </div>
+          </div>
+
+          <div class="demo__stage" aria-hidden="true">
+            <div class="dphone">
+              <div class="dphone__notch"></div>
+              <div class="dphone__screen frames">
+                <!-- f1 -->
+                <div class="frame is-on frame--lock">
+                  <p class="lock__time">10:42</p>
+                  <p class="lock__date">Tuesday, 15 December</p>
+                  <div class="notif a1"><span class="notif__app">Messages · now</span><b>HDFC Bank</b><p>Rs 4,500.00 debited from a/c **2291 to SHARMA STATIONERS via UPI.</p></div>
+                </div>
+                <!-- f2 -->
+                <div class="frame">
+                  <p class="ph-h">Expenses</p>
+                  <div class="entry a1 entry--new"><span class="entry__ic">SS</span><div><b>Sharma Stationers</b><small>Office supplies · from SMS</small></div><em>₹4,500</em></div>
+                  <div class="entry a2"><span class="entry__ic">HP</span><div><b>HP Petrol Pump</b><small>Travel · yesterday</small></div><em>₹2,200</em></div>
+                  <div class="entry a3"><span class="entry__ic">CS</span><div><b>Chai &amp; snacks</b><small>Staff · yesterday</small></div><em>₹640</em></div>
+                  <p class="ph-note a4">Auto-added from bank SMS in 2 sec</p>
+                </div>
+                <!-- f3 -->
+                <div class="frame">
+                  <p class="ph-h">December <small>₹72,400 spent</small></p>
+                  <div class="cat a1"><span>Office supplies</span><div class="meter"><i class="fill-anim" style="--w:88%"></i></div><b>₹26.4k</b></div>
+                  <div class="cat a2"><span>Travel</span><div class="meter"><i class="fill-anim" style="--w:55%"></i></div><b>₹18.1k</b></div>
+                  <div class="cat a3"><span>Staff</span><div class="meter"><i class="fill-anim" style="--w:40%"></i></div><b>₹14.7k</b></div>
+                  <div class="cat a4"><span>Utilities</span><div class="meter"><i class="fill-anim" style="--w:30%"></i></div><b>₹13.2k</b></div>
+                </div>
+                <!-- f4 -->
+                <div class="frame">
+                  <p class="ph-h">Alerts</p>
+                  <div class="alert a1"><b>Office supplies at 88%</b><p>₹3,600 left of ₹30,000 budget for December.</p></div>
+                  <div class="alert alert--bill a2"><b>Electricity bill due in 3 days</b><p>₹8,940 · Adani Electricity</p><span class="btn-fake btn-fake--sm">Pay via UPI</span></div>
+                  <p class="ph-note a3">All data stays on this phone</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ DEMO 3: PROJECT PAYMENTS ============ -->
+        <div class="demo" id="demo-proj" role="tabpanel" aria-labelledby="tab-proj" hidden>
+          <div class="demo__side">
+            <ol class="demo__steps">
+              <li class="is-on"><button type="button"><b>Every stage, one view</b><span>Booking to handover, with what's billed and what's paid.</span></button></li>
+              <li><button type="button"><b>Stage complete → invoice</b><span>Mark site work done and the next invoice is ready to send.</span></button></li>
+              <li><button type="button"><b>Payment tracked</b><span>Money in, balance updated, client notified automatically.</span></button></li>
+              <li><button type="button"><b>Contractors in sync</b><span>Each partner sees only their tasks and deadlines.</span></button></li>
+            </ol>
+            <div class="demo__foot">
+              <button type="button" class="demo__play" aria-label="Pause demo"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg></button>
+              <p class="demo__fit"><b>Fits:</b> interior firms, contractors, builders, fabricators</p>
+            </div>
+          </div>
+
+          <div class="demo__stage" aria-hidden="true">
+            <div class="browser">
+              <div class="browser__bar"><span class="dash__dots"><i></i><i></i><i></i></span><span class="browser__url">projects.yourfirm.in</span></div>
+              <div class="browser__body browser__body--pad">
+                <div class="frames">
+                  <!-- f1 -->
+                  <div class="frame is-on">
+                    <p class="app-h">Kapoor Residence · 3BHK Andheri W <small>Contract ₹18,00,000</small></p>
+                    <ol class="stages">
+                      <li class="done a1"><i></i><b>Booking</b><span>5% · Paid</span></li>
+                      <li class="done a2"><i></i><b>Design sign-off</b><span>25% · Paid</span></li>
+                      <li class="now a3"><i></i><b>Site work</b><span>50% · In progress</span></li>
+                      <li class="a4"><i></i><b>Pre-finishing</b><span>15%</span></li>
+                      <li class="a4"><i></i><b>Handover</b><span>5%</span></li>
+                    </ol>
+                    <div class="split a4"><div><span>Received</span><b>₹5,40,000</b></div><div><span>Balance</span><b>₹12,60,000</b></div><div><span>Progress</span><b>58%</b></div></div>
+                  </div>
+                  <!-- f2 -->
+                  <div class="frame">
+                    <p class="app-h">Site work completed <small>by Project Manager · today</small></p>
+                    <div class="invoice a1">
+                      <div class="invoice__top"><b>Invoice #KR-03</b><span>Due in 7 days</span></div>
+                      <div class="invoice__row"><span>Site work milestone (50%)</span><b>₹9,00,000</b></div>
+                      <div class="invoice__row"><span>GST 18%</span><b>₹1,62,000</b></div>
+                      <div class="invoice__row invoice__total"><span>Total</span><b>₹10,62,000</b></div>
+                    </div>
+                    <span class="btn-fake a2">Send invoice to client</span>
+                  </div>
+                  <!-- f3 -->
+                  <div class="frame">
+                    <p class="app-h">Payment received <small>NEFT · Kapoor family</small></p>
+                    <ol class="stages">
+                      <li class="done"><i></i><b>Booking</b><span>Paid</span></li>
+                      <li class="done"><i></i><b>Design</b><span>Paid</span></li>
+                      <li class="done pop a1"><i></i><b>Site work</b><span>Paid ✓</span></li>
+                      <li class="now a2"><i></i><b>Pre-finishing</b><span>Next</span></li>
+                      <li><i></i><b>Handover</b><span>5%</span></li>
+                    </ol>
+                    <p class="toast a3">✓ ₹10,62,000 received · client receipt sent</p>
+                  </div>
+                  <!-- f4 -->
+                  <div class="frame">
+                    <p class="app-h">Partner contractors <small>this week</small></p>
+                    <ul class="rows">
+                      <li class="a1"><b>Woodwork · Sunil</b><span>Wardrobes, 2 rooms</span><em class="ok">On track</em></li>
+                      <li class="a2"><b>Electrical · Imran</b><span>Final wiring</span><em class="warn">Due Thu</em></li>
+                      <li class="a3"><b>Painting · Ganesh</b><span>Starts Mon</span><em>Scheduled</em></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ DEMO 4: AI ============ -->
+        <div class="demo" id="demo-ai" role="tabpanel" aria-labelledby="tab-ai" hidden>
+          <div class="demo__side">
+            <ol class="demo__steps">
+              <li class="is-on"><button type="button"><b>Point the camera</b><span>Take one photo. Here, a home-cooked thali.</span></button></li>
+              <li><button type="button"><b>AI reads the photo</b><span>It finds each item on the plate in a couple of seconds.</span></button></li>
+              <li><button type="button"><b>Answers, not guesses</b><span>Every item named, with calories and protein.</span></button></li>
+              <li><button type="button"><b>Same AI, your business</b><span>Scan bills, invoices or stock photos the same way.</span></button></li>
+            </ol>
+            <div class="demo__foot">
+              <button type="button" class="demo__play" aria-label="Pause demo"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg></button>
+              <p class="demo__fit"><b>Fits:</b> invoice entry, stock counts, document reading</p>
+            </div>
+          </div>
+
+          <div class="demo__stage" aria-hidden="true">
+            <div class="dphone">
+              <div class="dphone__notch"></div>
+              <div class="dphone__screen frames">
+                <!-- f1 -->
+                <div class="frame frame--cam is-on">
+                  <div class="viewfinder">
+                    <div class="thali a1"><i class="t-dal"></i><i class="t-rice"></i><i class="t-sabzi"></i><i class="t-roti"></i><i class="t-curd"></i></div>
+                    <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+                  </div>
+                  <span class="shutter a2"></span>
+                </div>
+                <!-- f2 -->
+                <div class="frame frame--cam">
+                  <div class="viewfinder">
+                    <div class="thali"><i class="t-dal"></i><i class="t-rice"></i><i class="t-sabzi"></i><i class="t-roti"></i><i class="t-curd"></i></div>
+                    <span class="scanline"></span>
+                  </div>
+                  <p class="cam-note">Analysing photo…</p>
+                </div>
+                <!-- f3 -->
+                <div class="frame frame--cam">
+                  <div class="viewfinder">
+                    <div class="thali"><i class="t-dal"></i><i class="t-rice"></i><i class="t-sabzi"></i><i class="t-roti"></i><i class="t-curd"></i>
+                      <span class="lbl l-dal a1">Dal · 180 kcal</span>
+                      <span class="lbl l-rice a2">Rice · 205 kcal</span>
+                      <span class="lbl l-sabzi a3">Bhindi · 120 kcal</span>
+                      <span class="lbl l-roti a4">2 Roti · 240 kcal</span>
+                    </div>
+                  </div>
+                  <div class="ai-total a4"><b>745 kcal</b><span>Protein 24 g · Carbs 112 g</span></div>
+                </div>
+                <!-- f4 -->
+                <div class="frame">
+                  <p class="ph-h">Bill scanned <small>same AI, for business</small></p>
+                  <div class="receipt a1">
+                    <b>GUPTA PACKAGING</b><small>GSTIN 27AAXXX1234X1Z5</small>
+                    <div class="r-row"><span>Corrugated boxes ×200</span><span>₹9,600</span></div>
+                    <div class="r-row"><span>Tape rolls ×40</span><span>₹1,800</span></div>
+                    <div class="r-row r-tot"><span>Total incl. GST</span><span>₹13,452</span></div>
+                  </div>
+                  <div class="entry entry--new a2"><span class="entry__ic">✓</span><div><b>Purchase entry created</b><small>Vendor, items and GST filled</small></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
