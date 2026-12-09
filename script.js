@@ -21,6 +21,17 @@ const CONTACT = {
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  // Mobile menu
+  const toggle = document.querySelector(".nav__toggle");
+  const setMenu = (open) => {
+    nav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  toggle.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+  document.querySelectorAll("#nav-links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); toggle.focus(); } });
+
   // Reveal on scroll (one subtle motion per card)
   const revealTargets = document.querySelectorAll(".pain, .svc, .case, .step, .why__list li");
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -79,7 +90,8 @@ const CONTACT = {
 
   Object.keys(rules).forEach((id) => {
     const input = document.getElementById(id);
-    input.setAttribute("aria-describedby", id + "-err");
+    const hint = document.getElementById(id + "-hint");
+    input.setAttribute("aria-describedby", (hint ? id + "-hint " : "") + id + "-err");
     input.addEventListener("input", () => {
       if (input.closest(".field").classList.contains("has-error")) validateField(id);
     });

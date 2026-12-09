@@ -23,13 +23,19 @@
         <span class="brand__mark" aria-hidden="true">S</span>
         <span class="brand__name">Sleek</span>
       </a>
-      <nav class="nav__links" aria-label="Main">
+      <nav class="nav__links" id="nav-links" aria-label="Main">
         <a href="#build">What we build</a>
         <a href="#work">Work</a>
         <a href="#process">Process</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a href="#contact" class="btn btn--small">Free demo</a>
+      <div class="nav__actions">
+        <a href="#contact" class="btn btn--small">Free demo</a>
+        <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg class="i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -38,7 +44,7 @@
     <section class="hero">
       <div class="wrap hero__grid">
         <div class="hero__copy">
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Custom apps for Mumbai businesses</p>
+          <p class="eyebrow eyebrow--dark"><span class="dot" aria-hidden="true"></span> Custom apps for Mumbai businesses</p>
           <h1>Your business on <em>one screen.</em><br />Not ten WhatsApp groups.</h1>
           <p class="lead">Sleek builds custom apps, dashboards and websites for ₹2–5 Cr businesses. Sales, payments, staff and expenses in one place, built around how <strong>you</strong> already work.</p>
           <p class="lead lead--hi">Excel, diary aur WhatsApp ka jugaad band. System se business chalao.</p>
@@ -298,12 +304,13 @@
           </div>
           <div class="field">
             <label for="biz">Business type</label>
-            <input id="biz" name="biz" type="text" placeholder="e.g. Textile wholesale, Bhiwandi" required />
+            <input id="biz" name="biz" type="text" autocomplete="organization" placeholder="e.g. Textile wholesale, Bhiwandi" required />
             <p class="field__err" id="biz-err" role="alert"></p>
           </div>
           <div class="field">
             <label for="phone">Phone / WhatsApp</label>
             <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required />
+            <p class="field__hint" id="phone-hint">10-digit mobile number. We'll only use it to set up your demo.</p>
             <p class="field__err" id="phone-err" role="alert"></p>
           </div>
           <div class="field">
